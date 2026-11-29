@@ -1,0 +1,1208 @@
+/* ===== Tipografías (servidas desde la propia web, sin Google) ===== */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ===== Colores de marca ===== */
+:root {
+  --azul: #304679;
+  --azul-oscuro: #182748;
+  --dorado: #e6b625;
+  --gris: #4d5a7c;
+  --fondo-suave: #f3f5fa;
+  --linea: #dde2ee;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--azul);
+}
+
+/* Títulos con serif (Newsreader). Para volver a la de antes: "Plus Jakarta Sans", Arial, sans-serif */
+h1,
+h2,
+h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Todas las secciones tienen fondo propio y se apilan en orden:
+   cada una queda por encima de la anterior (necesario para el parallax de main.js) */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 56px 0;
+  background: #fff;
+}
+
+.soft {
+  background: var(--fondo-suave);
+}
+
+.dark {
+  background: var(--azul-oscuro);
+  color: #fff;
+}
+
+/* Antetítulo (texto pequeño en mayúsculas encima de los títulos) */
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+/* Espacio entre el antetítulo y el título que va justo debajo */
+.eyebrow + h1,
+.eyebrow + h2 {
+  margin-top: 8px;
+}
+
+.lead {
+  font-size: 1.15rem;
+  max-width: 65ch;
+}
+
+.small {
+  font-size: .9rem;
+  color: var(--gris);
+}
+
+/* ===== Cabecera y menú ===== */
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--azul-oscuro);
+  color: #fff;
+}
+
+header.site .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand img {
+  height: 38px;
+}
+
+.brand small {
+  display: block;
+  font-weight: 400;
+  color: var(--dorado);
+}
+
+nav {
+  margin-left: auto;
+}
+
+nav>ul {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Enlace principal: se pone dorado y se subraya al pasar por encima */
+.nav-item {
+  position: relative;
+}
+
+.nav-item>a {
+  display: block;
+  padding: 8px 0;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-item:hover>a,
+.nav-item:focus-within>a,
+.nav-item>a[aria-current="page"] {
+  color: var(--dorado);
+  border-color: var(--dorado);
+}
+
+/* Desplegable con las secciones de cada página */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 8px;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  white-space: nowrap;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(10, 26, 64, .3);
+  opacity: 0;
+  visibility: hidden;
+  transition: .2s ease;
+}
+
+.nav-item:hover .submenu,
+.nav-item:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+}
+
+/* Cada opción del desplegable: al pasar el ratón, solo cambia el color del texto
+   (igual que en el selector de idioma) */
+.submenu a {
+  display: block;
+  padding: 6px 12px;
+  color: var(--azul);
+}
+
+.submenu a:hover,
+.submenu a:focus-visible {
+  color: var(--dorado);
+}
+
+/* Selector de idioma: recuadro a la derecha del menú */
+.langsel {
+  position: relative;
+  order: 2;
+  font-size: .9rem;
+}
+
+.langsel summary {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.langsel summary::-webkit-details-marker {
+  display: none;
+}
+
+.langsel[open] summary,
+.langsel summary:hover {
+  border-color: var(--dorado);
+}
+
+.langsel ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(10, 26, 64, .3);
+}
+
+.langsel button {
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: var(--azul);
+}
+
+.langsel button:hover {
+  color: var(--dorado);
+}
+
+/* Al saltar a una sección, que no quede tapada por la cabecera fija */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ===== Portada ===== */
+.hero {
+  background: var(--azul);
+  color: #fff;
+  border-bottom: 5px solid var(--dorado);
+  padding: 40px 0;
+  isolation: isolate;
+}
+
+/* Imagen de fondo de la portada al 80% de opacidad.
+   Va en un ::before para que la opacidad afecte solo a la imagen y no al texto.
+   El 20% que transparenta deja ver el color de fondo de .hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../img/persones-BN.png") center / cover no-repeat;
+  opacity: .5;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: 16px;
+}
+
+/* Tarjeta de Islena: a la izquierda (order: -1); la foto ocupa todo el ancho
+   y el nombre va debajo */
+.hero-card {
+  order: -1;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 12px;
+   box-shadow: 0px 12px 25px -2px rgb(26, 29, 44);
+}
+
+.hero-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+   filter: drop-shadow(15px 15px 15px rgba(21, 35, 53, 0.55));
+}
+
+.hero-card p {
+  background-color: var(--azul-oscuro);
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+}
+
+.hero-card b {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 1.3rem;
+}
+
+/* ===== Botones ===== */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(10, 26, 64, .15);
+  transition: color .3s, transform .3s;
+}
+
+.btn.gold {
+  background: var(--dorado);
+  color: var(--azul);
+}
+
+/* Botón de borde: el borde va en ::after, POR ENCIMA del relleno blanco,
+   así nunca desaparece ni deja ninguna línea. Su color depende del fondo */
+.btn.ghost {
+  --borde: var(--azul);
+  padding: 14px 22px;
+}
+
+.hero .btn.ghost,
+.dark .btn.ghost {
+  --borde: #fff;
+}
+
+.btn.ghost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--borde);
+  border-radius: inherit;
+}
+
+/* Animación al hacer hover: entra por la izquierda */
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #fff;
+  transition: .3s;
+}
+
+/* Los dos botones acaban blancos con letras azules */
+.btn:hover {
+  color: var(--azul);
+}
+
+.btn:hover::before {
+  transform: translate(100%, -50%);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+}
+
+/* ===== Rejilla y tarjetas (sirve para casi todo) ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  color: var(--azul);
+}
+
+.card b,
+.list b,
+.list span {
+  display: block;
+}
+
+.card span,
+.card p {
+  color: var(--gris);
+}
+
+.card .eyebrow {
+  color: var(--azul);
+}
+
+.you {
+  border-top: 1px dashed var(--linea);
+  padding-top: 8px;
+}
+
+/* ===== Iconos y tarjetas con hover ===== */
+/* Icono de línea, sin fondo. Grosor: stroke-width. Tamaño: width/height */
+.icono {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--azul);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .2s ease;
+}
+
+/* "Qué es": texto a la izquierda, los tres ámbitos a la derecha */
+.que-es-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.campos {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campos li,
+.qa {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.campos li {
+  align-items: center;
+}
+
+.campos b {
+  display: block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+}
+
+.campos span {
+  color: var(--gris);
+}
+
+/* Tarjeta con icono arriba (Servicios, Cómo trabajo, Proyectos, Sobre mí) */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  color: var(--azul);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.tarjeta b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+}
+
+.tarjeta span,
+.tarjeta p {
+  margin: 0;
+  color: var(--gris);
+}
+
+.tarjeta h3 {
+  margin: 0;
+}
+
+.tarjeta .eyebrow {
+  margin: 0;
+  color: var(--dorado);
+}
+
+/* Al pasar el ratón: la tarjeta sube, se marca el borde, sale la sombra y el icono se pone dorado */
+.tarjeta:hover,
+.campos li:hover,
+.qa:hover {
+  transform: translateY(-3px);
+  border-color: var(--azul);
+  box-shadow: 0 12px 24px -12px rgba(15, 37, 87, .45);
+}
+
+.tarjeta:hover .icono,
+.campos li:hover .icono,
+.qa:hover .icono {
+  stroke: var(--dorado);
+}
+
+/* "Pregunta habitual → Cómo la abordo" */
+.qa-cols h3 {
+  margin: 0 0 12px;
+}
+
+.qa {
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.qa-body {
+  display: grid;
+  gap: 6px;
+}
+
+/* La pregunta va en una burbuja */
+.qa-q {
+  justify-self: start;
+  padding: 4px 12px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background: var(--fondo-suave);
+  border: 1px solid var(--linea);
+  border-radius: 14px 14px 14px 3px;
+}
+
+/* Flechita dorada de la pregunta a la respuesta */
+.qa-flecha {
+  position: relative;
+  width: 2px;
+  height: 10px;
+  margin-left: 14px;
+  background: var(--dorado);
+}
+
+.qa-flecha::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--dorado);
+  border-bottom: 0;
+}
+
+.qa p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  .campos li,
+  .qa {
+    transition: none;
+  }
+
+  .tarjeta:hover,
+  .campos li:hover,
+  .qa:hover {
+    transform: none;
+  }
+}
+
+/* ===== Estilo editorial (listas sin cajas, rayas finas y números) =====
+   Se activa con <main class="editorial">, que ya llevan todas las páginas. */
+
+/* Tamaño de títulos (no afecta a la portada ni a la foto de Sobre mí) */
+.editorial section:not(.hero, .sobre-portada) h1 {
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.editorial section:not(.hero, .sobre-portada) h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+
+/* Servicios: cada ámbito en dos columnas (título a la izquierda, lista a la derecha) */
+.area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 48px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--azul);
+}
+
+.area + .area {
+  margin-top: 56px;
+}
+
+.wrap > .area:first-child {
+  margin-top: 0;
+}
+
+.area-num {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--dorado);
+}
+
+.area-cab h3 {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.area-cab p {
+  margin: 0;
+  color: var(--gris);
+}
+
+/* Lista sin cajas: solo una raya fina encima de cada servicio */
+.lista-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-editorial > * {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0 20px;
+  border-top: 1px solid var(--linea);
+}
+
+/* Icono pequeño al lado de cada servicio. Tamaño: width/height */
+.lista-editorial .icono {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+/* Inicio, «¿Te suena…?»: tres columnas y sin icono (el texto va suelto) */
+.lista-editorial.tres {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lista-editorial.tres > * {
+  display: block;
+  color: var(--gris);
+}
+
+.lista-editorial.tres b {
+  color: var(--azul);
+}
+
+.lista-editorial b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+
+.lista-editorial span {
+  display: block;
+  color: var(--gris);
+}
+
+/* Formas de colaborar y España/Brasil: columnas con raya dorada arriba */
+.lista-columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Formas de colaborar: las 4 en una fila */
+#formas .lista-columnas {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.lista-columnas > * {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 2px solid var(--dorado);
+}
+
+.lista-columnas h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.lista-columnas p {
+  margin: 0;
+  color: var(--gris);
+}
+
+.lista-columnas b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.lista-columnas span {
+  display: block;
+  color: var(--gris);
+}
+
+/* Metodología: pasos numerados (01, 02…) en filas, con el icono al lado del título */
+.pasos {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.pasos li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 90px auto minmax(0, 1fr) minmax(0, 1.3fr);
+  column-gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid var(--linea);
+}
+
+.pasos li:last-child {
+  border-bottom: 1px solid var(--linea);
+}
+
+/* El número grande. Tamaño: font-size */
+.pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--dorado);
+}
+
+/* Icono a la izquierda del título. Tamaño: width/height */
+.pasos .icono {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 30px;
+  height: 30px;
+}
+
+.pasos .eyebrow {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0 0 6px;
+  color: var(--gris);
+}
+
+.pasos h3 {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.pasos p {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  margin: 0 0 0 16px;
+}
+
+.pasos p.you {
+  grid-row: 3;
+  margin-top: 10px;
+  color: var(--gris);
+}
+
+/* Metodología: las 4 fuentes */
+.fuentes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin: 32px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fuentes li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--azul);
+}
+
+.fuentes b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.fuentes span {
+  display: block;
+  color: var(--gris);
+}
+
+@media (max-width: 860px) {
+  .area {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .lista-editorial,
+  .lista-editorial.tres {
+    grid-template-columns: 1fr;
+  }
+
+  .pasos li {
+    grid-template-columns: 56px auto minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .pasos li::before {
+    grid-row: 1;
+    font-size: 2.2rem;
+  }
+
+  .pasos .icono {
+    grid-row: 1 / span 2;
+    width: 26px;
+    height: 26px;
+  }
+
+  .pasos .eyebrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .pasos h3 {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .pasos p {
+    grid-column: 2 / span 2;
+    grid-row: 3;
+    margin-left: 0;
+  }
+
+  .pasos p.you {
+    grid-row: 4;
+  }
+
+  .pasos h3 {
+    margin-bottom: 10px;
+  }
+}
+
+/* ===== Sobre mí ===== */
+/* Primera sección: solo la foto, ocupando toda la pantalla (menos la cabecera).
+   Si la foto tiene otra extensión (.png...), cámbiala aquí. */
+.sobre-portada {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - 74px);
+  padding: 48px 0;
+  color: #fff;
+  background: var(--azul-oscuro) url("../img/fotoSobreMi.jpg") center / cover no-repeat;
+  isolation: isolate;
+}
+
+/* Degradado oscuro desde abajo a la izquierda para que el texto se lea sobre la foto */
+.sobre-portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top right, rgba(24, 39, 72, .85), rgba(24, 39, 72, 0) 60%);
+}
+
+.sobre-portada .wrap {
+  width: 100%;
+}
+
+.sobre-portada h2 {
+  margin: 0;
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: normal;
+  font-size: 1.2rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.sobre-portada h1 {
+  max-width: 16ch;
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+/* Segunda sección: presentación y recuadro de experiencia en dos columnas */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: stretch;   /* las dos columnas miden lo mismo de alto */
+}
+
+.about h2 {
+  margin-top: 0;
+}
+
+/* Recuadro con el lema y la experiencia: columna derecha.
+   Se estira hasta la altura del texto y su contenido va centrado en vertical */
+.credenciales {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 36px;
+  background: var(--fondo-suave);
+  border-radius: 8px;
+}
+
+.credenciales .eyebrow {
+  margin: 0 0 18px;
+  font-size: 1rem;
+}
+
+.credenciales ul {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--gris);
+}
+
+.credenciales li::marker {
+  color: var(--dorado);
+}
+
+/* ===== Contacto ===== */
+/* Sección más compacta: texto a todo lo ancho y algo más pequeño */
+#contacto {
+  padding: 40px 0;
+}
+
+#contacto h2 {
+  margin: 8px 0 12px;
+}
+
+#contacto .lead {
+  max-width: none;
+  font-size: 1rem;
+}
+
+/* Columnas: el correo es el más largo, así que tiene más ancho */
+#contacto .grid {
+  grid-template-columns: 1.5fr 1fr 1.2fr .8fr;
+  margin: 20px 0 0;
+}
+
+/* Correo y teléfono, más grandes y en negrita para que destaquen */
+#c-mail,
+#c-tel {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#c-mail:hover,
+#c-tel:hover {
+  color: var(--dorado);
+}
+
+.contact div {
+  border-top: 3px solid var(--dorado);
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.contact small,
+.contact a,
+.contact span {
+  display: block;
+}
+
+.contact small {
+  text-transform: uppercase;
+  color: #aebde9;
+}
+
+.contact button {
+  margin-top: 6px;
+  background: none;
+  border: 1px solid var(--dorado);
+  color: var(--dorado);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ===== Páginas legales ===== */
+.legal {
+  max-width: 75ch;
+}
+
+.legal h2 {
+  font-size: 1.15rem;
+  margin-top: 28px;
+}
+
+/* ===== Pie ===== */
+footer {
+  position: relative;
+  z-index: 2;
+  background: var(--azul-oscuro);
+  color: #aebde9;
+  font-size: .85rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+}
+
+footer img {
+  height: 32px;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 860px) {
+  .menu-btn {
+    display: block;
+    order: 3;
+  }
+
+  .langsel {
+    margin-left: auto;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    order: 4;
+    margin-left: 0;
+  }
+
+  nav.open {
+    display: block;
+  }
+
+  nav>ul {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .submenu {
+    display: none;
+  }
+
+  .nav-item>a {
+    display: inline-block;
+  }
+
+  header.site .wrap {
+    flex-wrap: wrap;
+  }
+
+  .hero .wrap,
+  .about,
+  .que-es-grid,
+  #contacto .grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+
+  .hero {
+    padding: 24px 0;
+  }
+
+  .hero .wrap {
+    gap: 24px;
+  }
+
+  /* En móvil la foto es más apaisada para que no ocupe toda la pantalla */
+  .hero-card img {
+    aspect-ratio: 4 / 3;
+    object-position: center 20%;
+  }
+
+  .brand span {
+    display: none;
+  }
+}
+
+/* ===== Solo Safari =====
+   Safari dibuja mal el drop-shadow de la foto al hacer scroll o hover (sale una franja clara).
+   Poniendo la foto y las secciones con parallax en capas propias se arregla.
+   En Chrome eso mismo hace que el scroll vaya a tirones, así que solo se aplica en Safari:
+   "font: -apple-system-body" es una fuente que solo entiende Safari. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  .hero,
+  .sobre-portada {
+    will-change: transform;
+  }
+
+  .hero-card {
+    isolation: isolate;
+  }
+
+  .hero-card img {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
